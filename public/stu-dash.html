@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Smart Canteen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/stu-dash.css">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <!-- Brand -->
+            <a href="index.html" class="brand" title="Go to Home Page">
+                <div class="brand-logo-wrap">
+                    <img src="images/logo.png" alt="Smart College Canteen">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Smart Canteen</span>
+                    <span class="brand-sub">Student Portal</span>
+                </div>
+            </a>
+
+            <!-- Primary Tabs -->
+            <nav class="top-nav" aria-label="Primary navigation">
+                <button type="button" class="nav-tab active" data-tab="menu" onclick="showSection('menu')">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                        <path d="M7 2v20"/>
+                        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+
+                <button type="button" class="nav-tab" data-tab="cart" onclick="showSection('cart')">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="8" cy="21" r="1"/>
+                        <circle cx="19" cy="21" r="1"/>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                    </svg>
+                    <span>My Cart</span>
+                    <span class="nav-badge" id="navCartCount">0</span>
+                </button>
+
+                <button type="button" class="nav-tab" data-tab="orders" onclick="showSection('orders')">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+                        <path d="M12 22V12"/>
+                        <polyline points="3.29 7 12 12 20.71 7"/>
+                    </svg>
+                    <span>My Orders</span>
+                    <span class="nav-badge nav-badge-subtle" id="navOrderCount">0</span>
+                </button>
+            </nav>
+
+            <!-- Right Controls: Unified Status Chip + Profile Dropdown -->
+            <div class="topbar-right">
+                <div class="status-chip" title="Live canteen service period">
+                    <span class="status-dot"></span>
+                    <span id="mealPeriod">Lunch</span>
+                    <span class="status-sep">·</span>
+                    <span id="liveClock">--:-- --</span>
+                </div>
+
+                <div class="profile-menu" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true" onclick="toggleProfileDropdown()">
+                        <span class="avatar" id="navAvatar">S1</span>
+                        <span class="profile-name" id="navDisplayName">Suba</span>
+                        <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <div class="dropdown-header">
+                            <strong id="dropdownName">Suba</strong>
+                            <span id="dropdownEmail">Suba@test.com</span>
+                        </div>
+                        <div class="dropdown-meta">
+                            <div>
+                                <span>Department</span>
+                                <strong>CSE</strong>
+                            </div>
+                            <div>
+                                <span>Reg No</span>
+                                <strong>123456</strong>
+                            </div>
+                        </div>
+                        <a href="index.html" class="dropdown-logout" role="menuitem">
+                            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            <span>Sign Out</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+        <!-- Compact Hero Banner with Smart Time Guard Selector -->
+        <section class="hero-banner">
+            <img src="images/hero-bg.png" alt="" class="hero-bg-img" aria-hidden="true">
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-eyebrow"><span class="live-dot"></span> Canteen Open for Pickup</span>
+                    <h1>Hello, <span id="heroDisplayName">Suba</span></h1>
+                    <p>Order ahead, skip the rush-hour queue, and collect fresh meals at the counter.</p>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong id="heroAvailableCount">7</strong>
+                        <span class="stat-label">Items Available</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong id="heroCategoryCount">4</strong>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <button type="button" class="stat-card stat-card-btn" onclick="showSection('cart')">
+                        <strong>₹<span id="heroTotal">0</span></strong>
+                        <span class="stat-label">Cart Total</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Frosted-Glass Smart Time Guard Strip -->
+            <div class="hero-time-guard" role="region" aria-label="Smart Time Guard break selector">
+                <div class="time-guard-info">
+                    <span class="time-guard-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </span>
+                    <div class="time-guard-copy">
+                        <span class="time-guard-label">Smart Time Guard</span>
+                        <span class="time-guard-status" id="breakStatusText">No active break · Showing live pickup times</span>
+                    </div>
+                </div>
+
+                <div class="time-guard-controls">
+                    <span class="queue-pill" id="queueLoadBadge" title="Active kitchen orders factored into pickup estimates">
+                        Queue: 0 preparing
+                    </span>
+                    <div class="break-pills" role="group" aria-label="Select break window">
+                        <button type="button" class="break-pill hidden" id="autoBreakBtn" data-break="auto" onclick="setBreakMode('auto', this)">Auto</button>
+                        <button type="button" class="break-pill active" data-break="none" onclick="setBreakMode('none', this)">No Rush</button>
+                        <button type="button" class="break-pill" data-break="10" onclick="setBreakMode(10, this)">10 min</button>
+                        <button type="button" class="break-pill" data-break="15" onclick="setBreakMode(15, this)">15 min</button>
+                        <button type="button" class="break-pill" data-break="45" onclick="setBreakMode(45, this)">45 min</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Tab -->
+        <section id="menu" class="tab-section active">
+
+            <!-- Balanced Search, Category & Break-Fit Filter Row -->
+            <div class="controls-bar">
+                <div class="search-box">
+                    <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search idly, dosa, burger, coffee..." oninput="searchFood()">
+                </div>
+
+                <div class="filter-group">
+                    <div class="categories" role="tablist" aria-label="Food categories">
+                        <button type="button" role="tab" aria-selected="true" class="active" onclick="filterFood('all', this)">All Items</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="filterFood('breakfast', this)">Breakfast</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="filterFood('lunch', this)">Lunch</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="filterFood('snacks', this)">Snacks</button>
+                        <button type="button" role="tab" aria-selected="false" onclick="filterFood('drinks', this)">Drinks</button>
+                    </div>
+
+                    <button type="button" id="fitsBreakToggle" class="fits-break-pill" aria-pressed="false" onclick="toggleFitsBreak()">
+                        <span class="bolt" aria-hidden="true">⚡</span>
+                        <span>Fits My Break</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Food Grid -->
+            <div class="food-container" id="foodContainer">
+
+                <article class="food-card" data-category="breakfast" data-name="idly" data-item="Idly" data-price="30" data-stock="20" data-prep="3" data-prep-type="counter">
+                    <div class="food-image">
+                        <img src="images/idly.png" alt="Idly">
+                        <span class="stock-pill in-stock"><span class="dot"></span>20 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Breakfast</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Idly</h3>
+                        <p>Soft, freshly steamed rice cakes served hot with coconut chutney and sambar.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Counter</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹30</span>
+                            <div class="action-slot" id="action-Idly">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Idly', 30, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="breakfast" data-name="dosa" data-item="Dosa" data-price="40" data-stock="15" data-prep="8" data-prep-type="cooked">
+                    <div class="food-image">
+                        <img src="images/dosa.png" alt="Dosa">
+                        <span class="stock-pill in-stock"><span class="dot"></span>15 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Breakfast</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Dosa</h3>
+                        <p>Crispy golden plain roast dosa served fresh off the griddle with chutneys.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Made to order</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹40</span>
+                            <div class="action-slot" id="action-Dosa">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Dosa', 40, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="lunch" data-name="meals" data-item="Meals" data-price="80" data-stock="10" data-prep="3" data-prep-type="counter">
+                    <div class="food-image">
+                        <img src="images/meals.png" alt="Meals">
+                        <span class="stock-pill in-stock"><span class="dot"></span>10 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Lunch</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Meals</h3>
+                        <p>Traditional South Indian full meals with rice, sambar, rasam, poriyal, and curd.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Counter</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹80</span>
+                            <div class="action-slot" id="action-Meals">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Meals', 80, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card out-of-stock-card" data-category="lunch" data-name="fried rice" data-item="Fried Rice" data-price="70" data-stock="0" data-prep="9" data-prep-type="cooked">
+                    <div class="food-image">
+                        <img src="images/fried-rice.png" alt="Fried Rice">
+                        <span class="stock-pill out-stock"><span class="dot"></span>Sold Out</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Lunch</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Fried Rice</h3>
+                        <p>Wok-tossed vegetable fried rice seasoned with soy, spring onions, and pepper.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Unavailable</span>
+                            <span class="prep-type-tag">Made to order</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹70</span>
+                            <div class="action-slot" id="action-Fried-Rice">
+                                <button type="button" class="out-of-stock-btn" disabled>Sold Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="snacks" data-name="burger" data-item="Burger" data-price="60" data-stock="12" data-prep="9" data-prep-type="cooked">
+                    <div class="food-image">
+                        <img src="images/burger.png" alt="Burger">
+                        <span class="stock-pill in-stock"><span class="dot"></span>12 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Snacks</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Burger</h3>
+                        <p>Crispy vegetable patty layered with lettuce, tomato, and house dressing in a toasted bun.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Made to order</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹60</span>
+                            <div class="action-slot" id="action-Burger">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Burger', 60, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="snacks" data-name="french fries" data-item="French Fries" data-price="50" data-stock="8" data-prep="7" data-prep-type="cooked">
+                    <div class="food-image">
+                        <img src="images/fries.png" alt="French Fries">
+                        <span class="stock-pill in-stock"><span class="dot"></span>8 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Snacks</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>French Fries</h3>
+                        <p>Golden crispy salted potato fries served hot straight from the fryer.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Made to order</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹50</span>
+                            <div class="action-slot" id="action-French-Fries">
+                                <button type="button" class="add-btn" onclick="updateQuantity('French Fries', 50, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="drinks" data-name="fresh juice" data-item="Fresh Juice" data-price="40" data-stock="10" data-prep="3" data-prep-type="counter">
+                    <div class="food-image">
+                        <img src="images/juice.png" alt="Fresh Juice">
+                        <span class="stock-pill in-stock"><span class="dot"></span>10 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Drinks</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Fresh Juice</h3>
+                        <p>Chilled seasonal fruit juice freshly pressed to order with light cane sugar.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Counter</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹40</span>
+                            <div class="action-slot" id="action-Fresh-Juice">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Fresh Juice', 40, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="food-card" data-category="drinks" data-name="coffee" data-item="Coffee" data-price="20" data-stock="25" data-prep="2" data-prep-type="counter">
+                    <div class="food-image">
+                        <img src="images/coffee.png" alt="Coffee">
+                        <span class="stock-pill in-stock"><span class="dot"></span>25 left</span>
+                    </div>
+                    <div class="food-card-body">
+                        <div class="card-meta-top">
+                            <span class="cat-label">Drinks</span>
+                            <span class="fit-badge hidden"></span>
+                        </div>
+                        <h3>Coffee</h3>
+                        <p>Aromatic hot South Indian filter coffee brewed fresh with frothed milk.</p>
+                        <div class="prep-meta-row">
+                            <span class="pickup-eta">Ready ~--:--</span>
+                            <span class="prep-type-tag">Counter</span>
+                        </div>
+                        <div class="card-bottom-row">
+                            <span class="price">₹20</span>
+                            <div class="action-slot" id="action-Coffee">
+                                <button type="button" class="add-btn" onclick="updateQuantity('Coffee', 20, 1)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Empty Search / Filter State -->
+            <div id="menuEmptyState" class="empty-state hidden">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </div>
+                <h3 id="emptyStateTitle">No matching dishes</h3>
+                <p id="emptyStateDesc">Try searching another item or switch back to all categories.</p>
+                <button type="button" class="empty-cta" onclick="resetFilters()">Show All Items</button>
+            </div>
+
+        </section>
+
+        <!-- Cart Tab -->
+        <section id="cart" class="panel tab-section">
+            <div class="panel-header">
+                <div>
+                    <h2>My Cart</h2>
+                    <p class="panel-sub">Review your selection before sending it to the kitchen</p>
+                </div>
+                <span class="pill-count"><span id="cartCount">0</span> items</span>
+            </div>
+
+            <div id="cartItems" class="cart-list">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="8" cy="21" r="1"/>
+                            <circle cx="19" cy="21" r="1"/>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                        </svg>
+                    </div>
+                    <h3>Your cart is empty</h3>
+                    <p>Add fresh snacks, meals, or drinks from today's menu to get started.</p>
+                    <button type="button" class="empty-cta" onclick="showSection('menu')">Browse Today's Menu</button>
+                </div>
+            </div>
+
+            <div class="cart-footer hidden" id="cartFooter">
+                <!-- Non-Blocking Checkout Timeline Bar -->
+                <div id="checkoutTimeline" class="checkout-timeline" aria-live="polite"></div>
+
+                <div class="total-row">
+                    <span>Total Payable</span>
+                    <strong>₹<span id="total">0</span></strong>
+                </div>
+                <button type="button" class="order-btn" onclick="placeOrder()">
+                    <span>Place Order</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Orders Tab -->
+        <section id="orders" class="panel tab-section">
+            <div class="panel-header">
+                <div>
+                    <h2>My Orders</h2>
+                    <p class="panel-sub">Track preparation and pickup status in real time</p>
+                </div>
+                <span class="pill-count">Live Status</span>
+            </div>
+
+            <div id="orderDetails">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+                            <path d="M12 22V12"/>
+                            <polyline points="3.29 7 12 12 20.71 7"/>
+                        </svg>
+                    </div>
+                    <h3>No orders yet</h3>
+                    <p>Once you place an order, you can monitor its kitchen status right here.</p>
+                    <button type="button" class="empty-cta" onclick="showSection('menu')">Browse Today's Menu</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Sticky Bottom Floating Cart Bar -->
+    <div id="floatingCartBar" class="floating-cart-bar" role="region" aria-label="Quick cart summary">
+        <div class="floating-cart-info">
+            <span class="floating-cart-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="8" cy="21" r="1"/>
+                    <circle cx="19" cy="21" r="1"/>
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+            </span>
+            <div class="floating-cart-summary">
+                <strong id="floatingCartText">0 items · ₹0</strong>
+                <span id="floatingCartSub">Ready for counter checkout</span>
+            </div>
+        </div>
+        <button type="button" class="floating-cart-cta" onclick="showSection('cart')">
+            View Cart
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/stu-dash.js"></script>
+
+</body>
+</html>

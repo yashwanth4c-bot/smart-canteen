@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Canteen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/admin-dash.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <!-- Clickable Logo -->
+        <div class="logo">
+            <a href="index.html" class="logo-link" title="Go to Home Page">
+                <div class="logo-img-wrap">
+                    <img src="images/logo.png" alt="Smart College Canteen">
+                </div>
+                <h2>SMART CANTEEN</h2>
+                <p>Admin Portal</p>
+            </a>
+        </div>
+
+        <!-- Admin Profile Card -->
+        <div class="account">
+            <div class="account-header">
+                <div class="avatar">AD</div>
+                <div>
+                    <h3>Canteen Admin</h3>
+                    <span class="dept-tag">Main Campus Canteen</span>
+                </div>
+            </div>
+            <div class="account-meta">
+                <span>Admin ID</span>
+                <strong>ADM-101</strong>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <a href="#overview" class="nav-link active" onclick="setActiveNav(this)">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="#orders" class="nav-link" onclick="setActiveNav(this)">
+                <span class="nav-icon">🧾</span> Pending Orders
+                <span class="nav-badge" id="sidebarPendingCount">0</span>
+            </a>
+            <a href="#tokens" class="nav-link" onclick="setActiveNav(this)">
+                <span class="nav-icon">🎫</span> Token Queue
+            </a>
+            <a href="#stock" class="nav-link" onclick="setActiveNav(this)">
+                <span class="nav-icon">🍽️</span> Menu &amp; Stock
+            </a>
+            <a href="#completed" class="nav-link" onclick="setActiveNav(this)">
+                <span class="nav-icon">✅</span> Completed Log
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout">Sign Out</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Banner with OPEN/CLOSED Control & Live Token -->
+        <section class="welcome" id="overview">
+            <div class="welcome-text">
+                <span class="portal-pill open" id="heroStatusPill">● Canteen Open Now</span>
+                <h1>Canteen Operations Dashboard</h1>
+                <p>Manage live orders, serving tokens, daily revenue, and menu availability in real time.</p>
+            </div>
+
+            <div class="hero-actions">
+                <!-- OPEN / CLOSED Switch Card -->
+                <div class="status-control-box">
+                    <span class="stat-label">Canteen Status</span>
+                    <div class="switch-row">
+                        <strong id="statusSwitchText" class="status-open-text">OPEN</strong>
+                        <label class="toggle-switch" title="Toggle Canteen Open or Closed">
+                            <input type="checkbox" id="canteenStatusToggle" checked onchange="toggleCanteenStatus()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Live Current Token Box -->
+                <div class="stat-box token-hero-box">
+                    <span class="stat-label">Current Token</span>
+                    <strong id="heroCurrentToken">#104</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Core KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card kpi-status">
+                <div class="kpi-top">
+                    <span class="kpi-label">Canteen Status</span>
+                    <span class="kpi-icon status-icon">🏪</span>
+                </div>
+                <div class="kpi-value-row">
+                    <strong id="kpiStatusValue" class="text-success">OPEN</strong>
+                    <button type="button" class="mini-action-btn" id="kpiStatusBtn" onclick="triggerStatusToggle()">
+                        Close Canteen
+                    </button>
+                </div>
+                <p class="kpi-sub" id="kpiStatusSub">Accepting live student orders</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total Orders Completed</span>
+                    <span class="kpi-icon completed-icon">✅</span>
+                </div>
+                <strong class="kpi-value" id="kpiCompletedCount">0</strong>
+                <p class="kpi-sub">Served today without delay</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Pending Orders</span>
+                    <span class="kpi-icon pending-icon">⏳</span>
+                </div>
+                <strong class="kpi-value text-warning" id="kpiPendingCount">0</strong>
+                <p class="kpi-sub"><span id="kpiReadyCount">0</span> ready for counter pickup</p>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Today's Sales</span>
+                    <span class="kpi-icon sales-icon">💰</span>
+                </div>
+                <strong class="kpi-value text-primary">₹<span id="kpiTodaySales">0</span></strong>
+                <p class="kpi-sub">Avg. ₹<span id="kpiAvgOrder">0</span> per completed order</p>
+            </div>
+
+            <div class="kpi-card kpi-token">
+                <div class="kpi-top">
+                    <span class="kpi-label">Current Token</span>
+                    <span class="kpi-icon token-icon">🎫</span>
+                </div>
+                <strong class="kpi-value" id="kpiCurrentToken">#104</strong>
+                <p class="kpi-sub" id="kpiNextTokenSub">Next in queue: #105</p>
+            </div>
+        </section>
+
+        <!-- Live Pending Orders & Token Queue Grid -->
+        <div class="workspace-grid">
+
+            <!-- Pending Orders Panel -->
+            <section class="panel" id="orders">
+                <div class="panel-header">
+                    <div>
+                        <h2>Pending Orders</h2>
+                        <p class="panel-sub">Prepare, mark ready, and complete student orders</p>
+                    </div>
+                    <div class="panel-header-actions">
+                        <button type="button" class="primary-btn" onclick="simulateNewOrder()">+ New Order</button>
+                    </div>
+                </div>
+
+                <!-- Order Filter & Search Bar -->
+                <div class="toolbar">
+                    <div class="filter-pills">
+                        <button type="button" class="active" onclick="filterOrders('all', this)">All</button>
+                        <button type="button" onclick="filterOrders('preparing', this)">Preparing</button>
+                        <button type="button" onclick="filterOrders('ready', this)">Ready</button>
+                    </div>
+
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="orderSearchInput" placeholder="Search token, reg no, item..." oninput="renderOrders()">
+                    </div>
+                </div>
+
+                <!-- Pending Orders List -->
+                <div id="pendingOrdersList" class="orders-list"></div>
+            </section>
+
+            <!-- Token Counter Control Panel -->
+            <section class="panel token-panel" id="tokens">
+                <div class="panel-header">
+                    <div>
+                        <h2>Current Token Display</h2>
+                        <p class="panel-sub">Counter display &amp; pickup call controls</p>
+                    </div>
+                    <span class="pill-count">Live Counter</span>
+                </div>
+
+                <div class="token-display-card">
+                    <span class="token-caption">NOW SERVING TOKEN</span>
+                    <div class="token-number" id="panelCurrentToken">#104</div>
+                    <p class="token-meta" id="tokenServingInfo">Waiting for next active order</p>
+                </div>
+
+                <div class="token-actions">
+                    <button type="button" class="order-btn" onclick="callNextToken()">Call Next Token →</button>
+                    <button type="button" class="secondary-btn" onclick="announceCurrentToken()">🔔 Recall Token</button>
+                </div>
+
+                <div class="queue-preview">
+                    <div class="queue-header">
+                        <h3>Upcoming Tokens</h3>
+                        <span id="queueCountLabel">0 waiting</span>
+                    </div>
+                    <div id="upcomingTokensList" class="token-chips"></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Menu & Stock Quick Manager -->
+        <section class="panel section-spacer" id="stock">
+            <div class="panel-header">
+                <div>
+                    <h2>Quick Menu &amp; Stock Control</h2>
+                    <p class="panel-sub">Adjust live portions or toggle item availability</p>
+                </div>
+                <span class="pill-count"><span id="inStockItemsCount">0</span> / <span id="totalMenuItemsCount">0</span> Available</span>
+            </div>
+
+            <div id="stockGrid" class="stock-grid"></div>
+        </section>
+
+        <!-- Recently Completed Orders Table -->
+        <section class="panel section-spacer" id="completed">
+            <div class="panel-header">
+                <div>
+                    <h2>Completed Orders Log</h2>
+                    <p class="panel-sub">Today's fulfilled orders and revenue breakdown</p>
+                </div>
+                <span class="pill-count"><span id="completedLogBadge">0</span> Completed</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Student</th>
+                            <th>Items Ordered</th>
+                            <th>Completed At</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="completedOrdersBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/admin-dash.js"></script>
+
+</body>
+</html>

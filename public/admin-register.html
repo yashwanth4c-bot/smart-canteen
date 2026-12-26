@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Admin Registration</title>
+    <link rel="stylesheet" href="CSS/admin-register.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>SMART CANTEEN</h2>
+            <p>Smart College Canteen Ordering System</p>
+        </div>
+
+        <div class="form-box">
+
+            <h1>CANTEEN ADMIN REGISTRATION</h1>
+
+            <p class="subtitle">
+                Register your canteen details to request admin access.
+            </p>
+
+            <form id="registerForm">
+                <label for="adminName">Admin Name</label>
+                <input type="text" id="adminName" name="adminName" placeholder="Enter your name" required>
+
+                <label for="canteenName">Canteen Name</label>
+                <input type="text" id="canteenName" name="canteenName" placeholder="Enter canteen name" required>
+
+                <label for="email">College Email ID</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" placeholder="Enter mobile number" pattern="[0-9]{10}" maxlength="10" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create password" minlength="6" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" minlength="6" required>
+
+                <button type="submit">Submit Registration Request</button>
+            </form>
+
+            <p class="note">
+                Your registration will be reviewed by College Management.
+                Admin ID will be provided after approval.
+            </p>
+
+            <p class="back">
+                Already Registered?
+                <a href="index.html">Back to Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="js/admin-register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Canteen</title>
+    <!-- Change to href="style.css" if the file is in the root folder -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            <img src="images/logo.png" alt="Smart College Canteen Logo">
+        </div>
+
+        <h2>SMART COLLEGE CANTEEN</h2>
+
+        <p class="subtitle">ORDERING SYSTEM</p>
+
+        <p class="subtitle">Welcome! Please login to continue.</p>
+
+        <div class="role">
+            <button type="button" id="studentBtn" class="active" onclick="selectRole('student')">
+                Student
+            </button>
+            <button type="button" id="adminBtn" onclick="selectRole('admin')">
+                Canteen Admin
+            </button>
+        </div>
+
+        <form id="loginForm">
+            <label id="loginLabel" for="loginId">Register Number</label>
+            <input type="text" id="loginId" name="loginId" placeholder="Enter Register Number" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+            <button type="submit" class="login-btn">
+                SIGN IN
+            </button>
+
+            <p class="register" id="adminRegister">
+                New Admin?
+                <a href="admin-register.html">Register Here</a>
+            </p>
+        </form>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
